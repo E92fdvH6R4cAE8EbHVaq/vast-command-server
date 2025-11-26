@@ -17,7 +17,7 @@ const CERT_PATH = path.join(CERT_DIR, "cert.pem");
 const KEY_PATH = path.join(CERT_DIR, "key.pem");
 
 const logEnabled = (level) =>
-  LOG_LEVEL_ORDER.indexOf(level) <= LOG_LEVEL_ORDER.indexOf(LOG_LEVEL);
+  true;
 
 const log = (level, message, extra = "") => {
   if (!logEnabled(level)) return;
@@ -273,6 +273,7 @@ const requestHandler = async (req, res) => {
 
 const server = https.createServer(getHttpsOptions(), requestHandler);
 
+log("info", "Starting HTTPS server...");
 server.listen(PORT, "0.0.0.0", () => {
   log("info", `HTTPS server listening on 0.0.0.0:${PORT}`);
 });
