@@ -7,7 +7,7 @@ const path = require("path");
 const { spawn, execSync } = require("child_process");
 const { URL } = require("url");
 
-const PORT = parseInt(process.env.PORT || "1014", 10);
+const PORT = parseInt(process.env.VAST_INSTANCE_PORT || "1895", 10);
 const VAST_INSTANCE_PASSWORD = process.env.VAST_INSTANCE_PASSWORD;
 const LOG_LEVEL = process.env.LOG_LEVEL || "info";
 const LOG_LEVEL_ORDER = ["error", "warn", "info", "debug"];
